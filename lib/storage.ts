@@ -1,7 +1,6 @@
 import { GAME_STATE_VERSION, type GameState } from '@/types/game';
 
 const STORAGE_KEY = 'adivina-la-rola:game:v1';
-const PIN_KEY = 'adivina-la-rola:pin';
 
 export function loadGameState(): GameState | null {
   if (typeof window === 'undefined') return null;
@@ -31,37 +30,6 @@ export function clearGameState(): void {
   if (typeof window === 'undefined') return;
   try {
     window.localStorage.removeItem(STORAGE_KEY);
-  } catch {
-    // no-op
-  }
-}
-
-export function loadPin(): string | null {
-  if (typeof window === 'undefined') return null;
-  try {
-    return window.localStorage.getItem(PIN_KEY);
-  } catch {
-    return null;
-  }
-}
-
-export function savePin(pin: string): void {
-  if (typeof window === 'undefined') return;
-  try {
-    if (pin) {
-      window.localStorage.setItem(PIN_KEY, pin);
-    } else {
-      window.localStorage.removeItem(PIN_KEY);
-    }
-  } catch {
-    // no-op
-  }
-}
-
-export function clearPin(): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.removeItem(PIN_KEY);
   } catch {
     // no-op
   }

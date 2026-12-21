@@ -14,7 +14,7 @@ import {
 import { generateFolder, getErrorMessage, replaceSong } from '@/lib/api';
 import { dedupeExcluded } from '@/lib/exclude';
 import { createInitialState, gameReducer, type GameAction } from '@/lib/gameReducer';
-import { clearGameState, clearPin, loadGameState, saveGameState } from '@/lib/storage';
+import { clearGameState, loadGameState, saveGameState } from '@/lib/storage';
 import type { Category, Player, Song } from '@/types/api';
 import type { GameConfig, GameState, PlayerState } from '@/types/game';
 
@@ -73,7 +73,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
   const resetAll = useCallback(() => {
     clearGameState();
-    clearPin();
     readyToPersist.current = false;
     setSavedGame(null);
     dispatch({ type: 'RESET_ALL' });

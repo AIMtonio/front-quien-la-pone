@@ -7,7 +7,6 @@ import type {
   ReplaceRequest,
   ReplaceResponse,
 } from '@/types/api';
-import { loadPin } from './storage';
 
 if (!process.env.NEXT_PUBLIC_API_URL) {
   throw new Error('Falta la variable de entorno NEXT_PUBLIC_API_URL');
@@ -38,8 +37,6 @@ function buildHeaders(extra?: HeadersInit): Record<string, string> {
     });
   }
   if (DEMO_ENABLED) headers['x-demo'] = '1';
-  const pin = loadPin();
-  if (pin) headers['x-game-pin'] = pin;
   return headers;
 }
 
@@ -99,7 +96,7 @@ export function getErrorMessage(error: unknown): string {
   if (error instanceof ApiClientError) {
     switch (error.code) {
       case 'UNAUTHORIZED':
-        return 'PIN incorrecto o faltante. Ingresa el PIN de la partida.';
+        return 'No autorizado por el servidor.';
       case 'SPOTIFY_QUOTA':
         return 'Se acabó la cuota de Spotify, intenta en un rato.';
       case 'SPOTIFY_ERROR':
@@ -114,8 +111,4 @@ export function getErrorMessage(error: unknown): string {
   }
   if (error instanceof Error) return error.message;
   return 'Ocurrió un error inesperado.';
-}
-
-export function isUnauthorized(error: unknown): boolean {
-  return error instanceof ApiClientError && error.code === 'UNAUTHORIZED';
 }
