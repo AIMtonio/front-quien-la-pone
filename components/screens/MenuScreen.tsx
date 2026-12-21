@@ -1,9 +1,17 @@
 'use client';
 
 import { ConnectionStatus } from '@/components/ConnectionStatus';
-import { PinField } from '@/components/PinField';
 import { Button } from '@/components/ui/Button';
 import { useGame } from '@/context/GameContext';
+
+const STEPS = [
+  'Cada jugador elige un color y 3 categorías: año/época, género y artista favorito.',
+  'Se generan canciones verificadas para armar la carpeta de cada jugador.',
+  'En cada turno sale una canción al azar; el dueño de ese color es el DJ y no adivina.',
+  'El DJ escanea el QR y pone la canción; los demás intentan adivinar el título o el artista.',
+  'Canción = 2 puntos, solo artista = 1 punto, y el DJ gana 1 punto si alguien acierta.',
+  'Gana quien llegue primero a los puntos configurados.',
+];
 
 export function MenuScreen() {
   const { savedGame, continueSavedGame, dispatch } = useGame();
@@ -17,6 +25,18 @@ export function MenuScreen() {
 
       <ConnectionStatus />
 
+      <div className="card">
+        <h2 className="title-font text-lg font-bold">Cómo se juega</h2>
+        <ol className="mt-3 flex flex-col gap-2 text-sm text-muted">
+          {STEPS.map((step, index) => (
+            <li key={step} className="flex gap-2">
+              <span className="shrink-0 font-bold text-accent">{index + 1}.</span>
+              <span>{step}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+
       <div className="flex flex-col gap-3">
         {savedGame && (
           <Button size="lg" onClick={continueSavedGame}>
@@ -28,16 +48,14 @@ export function MenuScreen() {
           variant={savedGame ? 'secondary' : 'primary'}
           onClick={() => dispatch({ type: 'OPEN_CONFIG' })}
         >
-          Nueva partida
+          Iniciar partida
         </Button>
       </div>
-
-      <PinField />
 
       <p className="text-center text-xs text-muted">
         Creada por{' '}
         <a
-          href="https://github.com/AIMtonio"
+          href="https://cv.antonioalonso.com.mx/"
           target="_blank"
           rel="noopener noreferrer"
           className="font-semibold text-accent underline underline-offset-2"

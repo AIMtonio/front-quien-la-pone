@@ -26,11 +26,9 @@ NEXT_PUBLIC_DEMO=false   # true → manda x-demo: 1 al back (canciones de ejempl
 
 `NEXT_PUBLIC_API_URL` debe incluir el prefijo `/api` y apuntar a un back con
 `ALLOWED_ORIGINS` configurado para aceptar el origen de este front (por
-ejemplo `http://localhost:3001` en desarrollo).
-
-El PIN de la partida (si el back tiene `GAME_PIN` configurado) **no** va en
-variables de entorno: se pide en pantalla y se guarda en `localStorage` del
-dispositivo.
+ejemplo `http://localhost:3001` en desarrollo). Este front no maneja PIN de
+partida: si el back tiene `GAME_PIN` configurado, todas las llamadas
+fallarán con `UNAUTHORIZED`.
 
 ## Desarrollo
 
@@ -57,7 +55,7 @@ npm run build
 
 - `types/api.ts` — tipos copiados tal cual del back (contrato de la API).
 - `types/game.ts` — tipos del estado de la partida (front-only).
-- `lib/api.ts` — cliente HTTP del back (headers `x-demo`/`x-game-pin`, manejo de errores).
+- `lib/api.ts` — cliente HTTP del back (header `x-demo`, manejo de errores).
 - `lib/scoring.ts` — puntuación pura, con pruebas.
 - `lib/gameReducer.ts` + `context/GameContext.tsx` — máquina de estados de la partida y persistencia en `localStorage`.
 - `components/screens/` — las 4 pantallas (menú, configuración, jugadores, juego) y la de fin.
