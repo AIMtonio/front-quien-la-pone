@@ -1,6 +1,6 @@
-# Adivina la Rola — Front
+# Quien la pone — Front
 
-Frontend del juego de mesa musical "Adivina la Rola". Next.js (App Router) +
+Frontend del juego de mesa musical "Quien la pone". Next.js (App Router) +
 TypeScript + Tailwind CSS. Todo el estado de la partida (jugadores, carpetas,
 marcador, turnos) vive en el navegador (`localStorage`); no hay base de datos
 ni salas compartidas. Ver `CONTEXTO_JUEGO.md` para las reglas del juego.

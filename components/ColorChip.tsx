@@ -14,7 +14,7 @@ export function ColorChip({
   return (
     <span className="inline-flex items-center gap-2 font-semibold">
       <span
-        className={`${dimension} shrink-0 rounded-full border border-white/20 shadow-sm`}
+        className={`${dimension} shrink-0 rounded-full border border-black/15 shadow-sm`}
         style={{ backgroundColor: color.hex }}
         aria-hidden="true"
       />

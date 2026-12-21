@@ -3,9 +3,9 @@ import type { ReactNode } from 'react';
 type Tone = 'error' | 'warning' | 'info';
 
 const TONE_CLASS: Record<Tone, string> = {
-  error: 'border-rose-500/40 bg-rose-950/60 text-rose-200',
-  warning: 'border-amber-500/40 bg-amber-950/50 text-amber-200',
-  info: 'border-sky-500/40 bg-sky-950/50 text-sky-200',
+  error: 'border-rose-300 bg-rose-50 text-rose-700',
+  warning: 'border-amber-300 bg-amber-50 text-amber-700',
+  info: 'border-sky-300 bg-sky-50 text-sky-700',
 };
 
 export function Banner({

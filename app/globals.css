@@ -1,13 +1,13 @@
 @import 'tailwindcss';
 
 :root {
-  --background: #0f0a1f;
-  --background-elevated: #181129;
-  --foreground: #f5f3ff;
-  --muted: #b7adcf;
+  --background: #e0f2fe;
+  --background-elevated: #ffffff;
+  --foreground: #0f172a;
+  --muted: #55657b;
   --accent: #ec4899;
   --accent-foreground: #ffffff;
-  --border: #30264a;
+  --border: #bae6fd;
 }
 
 @theme inline {
@@ -26,13 +26,24 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
-  background: radial-gradient(circle at top, #241a3d 0%, var(--background) 55%);
+  background: radial-gradient(circle at top, #f0f9ff 0%, var(--background) 65%);
   color: var(--foreground);
   min-height: 100dvh;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @layer components {
@@ -42,7 +53,7 @@ body {
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-base font-bold
       transition active:scale-95 disabled:pointer-events-none disabled:opacity-50
-      bg-accent text-accent-foreground shadow-lg shadow-pink-950/40 hover:brightness-110;
+      bg-accent text-accent-foreground shadow-lg shadow-pink-500/30 hover:brightness-110;
   }
   .btn-secondary {
     @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-base font-bold

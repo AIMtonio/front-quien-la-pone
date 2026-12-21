@@ -9,9 +9,11 @@ import type {
 } from '@/types/api';
 import { loadPin } from './storage';
 
-const DEFAULT_BASE_URL = 'https://backquienlapone.antonioalonso.com.mx/api';
+if (!process.env.NEXT_PUBLIC_API_URL) {
+  throw new Error('Falta la variable de entorno NEXT_PUBLIC_API_URL');
+}
 
-const BASE_URL = (process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_BASE_URL).replace(/\/+$/, '');
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL.replace(/\/+$/, '');
 const DEMO_ENABLED = process.env.NEXT_PUBLIC_DEMO === 'true';
 
 export class ApiClientError extends Error {

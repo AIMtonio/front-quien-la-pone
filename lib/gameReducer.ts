@@ -79,6 +79,7 @@ export type GameAction =
   | { type: 'MORE_SONGS_FINISHED'; error?: string }
   | { type: 'REMATCH' }
   | { type: 'RESET_ALL' }
+  | { type: 'RESET_TO_CONFIG' }
   | { type: 'DISMISS_GLOBAL_ERROR' };
 
 function mapPlayer(state: GameState, playerId: string, fn: (p: PlayerState) => PlayerState): PlayerState[] {
@@ -293,6 +294,9 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
     case 'RESET_ALL':
       return createInitialState();
+
+    case 'RESET_TO_CONFIG':
+      return { ...createInitialState(state.config), phase: 'config' as GamePhase };
 
     case 'DISMISS_GLOBAL_ERROR':
       return { ...state, globalError: null };

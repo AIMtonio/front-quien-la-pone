@@ -10,7 +10,7 @@ const fredoka = Fredoka({
 });
 
 export const metadata: Metadata = {
-  title: 'Adivina la Rola',
+  title: 'Quien la pone',
   description: 'Juego de mesa musical: escanea QRs de Spotify y adivina la canción.',
 };
 
@@ -18,7 +18,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
-  themeColor: '#0f0a1f',
+  themeColor: '#e0f2fe',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

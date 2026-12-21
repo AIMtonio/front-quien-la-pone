@@ -5,6 +5,7 @@ import { ColorChip } from '@/components/ColorChip';
 import { ScoreBoard } from '@/components/ScoreBoard';
 import { Banner } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
+import { Toast } from '@/components/ui/Toast';
 import { useGame } from '@/context/GameContext';
 import { getQrUrl } from '@/lib/api';
 import { CATEGORY_LABELS } from '@/lib/categoryLabels';
@@ -48,13 +49,9 @@ export function GameScreen() {
 
   return (
     <div className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 px-5 py-6">
-      <ScoreBoard players={players} pointsToWin={config.pointsToWin} djPlayerId={currentDraw?.djPlayerId} />
+      <Toast message={toast} />
 
-      {toast && (
-        <div className="rounded-2xl bg-accent px-4 py-2 text-center text-sm font-bold text-accent-foreground shadow-lg">
-          {toast}
-        </div>
-      )}
+      <ScoreBoard players={players} pointsToWin={config.pointsToWin} djPlayerId={currentDraw?.djPlayerId} />
 
       {globalError && (
         <Banner tone="error" action={<button className="text-xs underline" onClick={() => dispatch({ type: 'DISMISS_GLOBAL_ERROR' })}>Cerrar</button>}>
