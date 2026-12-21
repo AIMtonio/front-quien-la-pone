@@ -1,0 +1,15 @@
+services:
+  front:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+        NEXT_PUBLIC_DEMO: ${NEXT_PUBLIC_DEMO:-false}
+    ports:
+      - '${PORT:-3001}:3001'
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'wget', '--quiet', '--tries=1', '--spider', 'http://localhost:3001/']
+      interval: 30s
+      timeout: 5s
+      retries: 3

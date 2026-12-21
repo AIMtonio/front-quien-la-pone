@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+
+:root {
+  --background: #0f0a1f;
+  --background-elevated: #181129;
+  --foreground: #f5f3ff;
+  --muted: #b7adcf;
+  --accent: #ec4899;
+  --accent-foreground: #ffffff;
+  --border: #30264a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-elevated: var(--background-elevated);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --font-sans: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: radial-gradient(circle at top, #241a3d 0%, var(--background) 55%);
+  color: var(--foreground);
+  min-height: 100dvh;
+}
+
+@layer components {
+  .btn-lg {
+    @apply px-6 py-4 text-lg;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-base font-bold
+      transition active:scale-95 disabled:pointer-events-none disabled:opacity-50
+      bg-accent text-accent-foreground shadow-lg shadow-pink-950/40 hover:brightness-110;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-base font-bold
+      transition active:scale-95 disabled:pointer-events-none disabled:opacity-50
+      bg-background-elevated text-foreground border border-border hover:border-accent/60;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-base font-bold
+      transition active:scale-95 disabled:pointer-events-none disabled:opacity-50
+      bg-transparent text-muted hover:text-foreground;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-base font-bold
+      transition active:scale-95 disabled:pointer-events-none disabled:opacity-50
+      bg-rose-600 text-white hover:brightness-110;
+  }
+
+  .card {
+    @apply rounded-3xl border border-border bg-background-elevated/80 p-5 shadow-xl shadow-black/20;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-muted;
+  }
+
+  .text-input {
+    @apply w-full rounded-xl border border-border bg-background px-4 py-3 text-base text-foreground
+      placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide;
+  }
+
+  .title-font {
+    letter-spacing: -0.01em;
+  }
+}
